@@ -9,7 +9,7 @@
 - **/accounts/register/**
    - Accessed by clicking the “Sign up” button.
    - Shows signup/registration form
-- **/accounts/activation**
+- **/accounts/activation/**
    - Accessed when you register a new account
    - Currently gives you the option to “Add Post” - it shouldn’t, this should be fixed.
 - **/login/**
