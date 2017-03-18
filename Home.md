@@ -1,1 +1,64 @@
-Welcome to the CMPUT404-project-socialdistribution wiki!
+# Welcome to the CMPUT404-project-socialdistribution wiki!
+
+### URLs for logged out users
+- **/**
+   - Shows all public posts
+   - Gives user option to signup or Login
+- **/admin/**
+   - Only directly accessible by url.
+- **/accounts/register/**
+   - Accessed by clicking the “Sign up” button.
+   - Shows signup/registration form
+- **/accounts/activation**
+   - Accessed when you register a new account
+   - Currently gives you the option to “Add Post” - it shouldn’t, this should be fixed.
+- **/login/**
+   - Accessed by clicking “Login” button
+   - Shows login form
+
+### URLs for Logged in users
+- **/**
+   - Currently accessed by clicking “Social Distribution” 
+   - I think this should go to /posts/ instead? Don’t think we need / for logged in user?
+- **/posts/**
+   - Currently accessed by clicking “My Feed”
+   - Shows posts of people I follow  (assuming I have permission to view the posts) 
+- **/posts/add/**
+   - Accessed by clicking “New Post” 
+   - Shows empty post template (that you fill in)
+- **/posts/<post_no>/**
+   - We are taken to this page when we publish a new post or edit a current post. Are also taken to this page when we click “view more” option on long post.
+- **/posts/<post_no>/edit/**
+   - Accessed by clicking “Edit post”
+   - Shows editable version of previously filled in post template
+- **/posts/<post_no>/comment/**
+   - Accessed by clicking “Add comment” button
+   - Shows comment form
+- **/posts/<post_no>/comments/**
+   - No way to get here currently (just have to type the url)
+   - Shows all comments on particular post 
+- **/dashboard/** 
+   - Currently accessed by clicking “My profile” 
+   - Shows all my posts
+   - This should be removed and replaced with  /authors/<my_id>/posts/. If this is the case then the button should probably read “My posts”?
+ - **/authors/**
+   - Currently accessed by clicking “Find authors” 
+   - Shows all authors on the server. 
+- **/authors/<my_id>/** 
+   - Accessed by clicking “Find authors” then clicking particular author
+   - Shows logged in author’s profile/bio
+- **/authors/<some_id>/posts/**
+   - Not currently implemented
+   - Should show all posts of this person (assuming I have permission to view the posts) 
+   - If id = my_id
+- **/accounts/<my_account_no>/**
+   - Accessed by clicking “My Settings”
+   - Allows logged in user to edit their profile
+   - Button could be renamed to “Edit my profile”? 
+- **/service/**
+   - Only directly accessible by url 
+   - Shows Rest API Root
+- **/logout/**
+   - Where you are taken when you log out.
+- **/admin/**
+   - Only directly accessible by url
