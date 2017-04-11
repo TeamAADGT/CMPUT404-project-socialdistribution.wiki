@@ -1,36 +1,80 @@
 # Authors
 ## GET /service/author/posts/ 
-Returns all local posts set to public visibility.
-    
-Does not require authentication.
+All the posts on the host are returned.
 
 Example response:
 ```
 {
-    "count": 1,
+    "count": 2,
     "posts": [
         {
             "title": "test",
-            "source": "http://127.0.0.1:8000/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
-            "origin": "http://127.0.0.1:8000/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
+            "source": "http://127.0.0.1:8000/service/posts/19e627d8-33e7-4fc5-8701-da57db633a3b",
+            "origin": "http://127.0.0.1:8000/service/posts/19e627d8-33e7-4fc5-8701-da57db633a3b",
             "description": "test",
             "contentType": "text/markdown",
             "content": "test",
             "author": {
-                "id": "http://127.0.0.1:8000/service/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c/",
+                "id": "http://127.0.0.1:8000/service/author/eab83f72-d839-471f-881c-0e5d939e13c0",
                 "host": "http://127.0.0.1:8000/service/",
                 "displayName": "bob bob",
-                "url": "http://127.0.0.1:8000/service/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c/",
-                "github": "https://github.com/tiegan"
+                "url": "http://127.0.0.1:8000/service/author/eab83f72-d839-471f-881c-0e5d939e13c0",
+                "github": ""
             },
             "categories": [],
-            "comments": [],
-            "published": "2017-04-09T19:48:07.236149Z",
-            "id": "ab38123f-8290-4902-a5ce-0a4db70ce7c1",
-            "url": "http://127.0.0.1:8000/service/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
+            "comments": [
+                {
+                    "id": "4312dbf4-a0b1-472b-8ceb-82ca96d6eefc",
+                    "author": {
+                        "id": "http://127.0.0.1:8000/service/author/eab83f72-d839-471f-881c-0e5d939e13c0",
+                        "host": "http://127.0.0.1:8000/service/",
+                        "displayName": "bob bob",
+                        "url": "http://127.0.0.1:8000/service/author/eab83f72-d839-471f-881c-0e5d939e13c0",
+                        "github": ""
+                    },
+                    "comment": "test",
+                    "published": "2017-04-10T21:02:53.960530Z",
+                    "contentType": "text/markdown"
+                }
+            ],
+            "published": "2017-04-10T21:02:51.003165Z",
+            "id": "19e627d8-33e7-4fc5-8701-da57db633a3b",
+            "url": "http://127.0.0.1:8000/service/posts/19e627d8-33e7-4fc5-8701-da57db633a3b",
             "visibility": "PUBLIC",
             "visibleTo": [],
-            "unlisted": false
+            "unlisted": false,
+            "next": "http://127.0.0.1:8000/service/posts/19e627d8-33e7-4fc5-8701-da57db633a3b/comments",
+            "count": 1,
+            "size": 50
+        },
+        {
+            "title": "Hi",
+            "source": "http://127.0.0.1:8000/service/posts/c886747e-d1ce-4afc-bbeb-8a85d88ce694",
+            "origin": "http://127.0.0.1:8000/service/posts/c886747e-d1ce-4afc-bbeb-8a85d88ce694",
+            "description": "I Am",
+            "contentType": "text/plain",
+            "content": "A Post!",
+            "author": {
+                "id": "http://127.0.0.1:8000/service/author/eab83f72-d839-471f-881c-0e5d939e13c0",
+                "host": "http://127.0.0.1:8000/service/",
+                "displayName": "bob bob",
+                "url": "http://127.0.0.1:8000/service/author/eab83f72-d839-471f-881c-0e5d939e13c0",
+                "github": ""
+            },
+            "categories": [
+                "Wow",
+                "Fun"
+            ],
+            "comments": [],
+            "published": "2017-04-10T21:38:52.819887Z",
+            "id": "c886747e-d1ce-4afc-bbeb-8a85d88ce694",
+            "url": "http://127.0.0.1:8000/service/posts/c886747e-d1ce-4afc-bbeb-8a85d88ce694",
+            "visibility": "PRIVATE",
+            "visibleTo": [],
+            "unlisted": true,
+            "next": "http://127.0.0.1:8000/service/posts/c886747e-d1ce-4afc-bbeb-8a85d88ce694/comments",
+            "count": 0,
+            "size": 50
         }
     ],
     "next": null,
@@ -41,10 +85,63 @@ Example response:
 ```
 
 ## GET /service/author/{id}/
+API endpoint that allows for the retrieval and modification of Authors that exist.
+
+Example successful response:
+```
+{
+   "id": "http://127.0.0.1:8000/service/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c/",
+   "host": "http://127.0.0.1:8000/service/",
+   "displayName": "Test User",
+   "url": "http://127.0.0.1:8000/service/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c/",
+   "friends": [
+    {
+     "url": "http://127.0.0.1:8000/service/author/90926f84-1672-4f0f-873e-f2f720ae28f2/"
+    }
+   ],
+   "github": "https://github.com/tester",
+   "firstName": "Test",
+   "lastName": "User",
+   "email": "test@ualberta.ca",
+   "bio": "I am a tester."
+}
+```
 
 ## GET /service/author/{id}/friends/
+Returns a (possibly empty) list of Authors that are friends with the user specified by id.
+
+Example successful response:
+```
+{
+    "query":"friends",
+    "authors":[
+        "http://host3/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+        "http://host2/author/ae345d54-75b4-431b-adb2-fb6b9e547891"
+    ]
+}
+```
+
+Example failed response:
+```
+{
+    "detail": "Author not found."
+}
+```
 
 ## POST /service/author/{id}/friends/
+Returns a (possibly empty) list of Authors that are friends with the user specified by id. The list of authors returned is bounded by the supplied list of authors; only provided authors that are friends with the given author are returned in the response.
+
+Example successful response:
+```
+{
+    "query":"friends",
+    "author":"<authorid>"
+    "authors":[
+        "http://host3/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+        "http://host2/author/ae345d54-75b4-431b-adb2-fb6b9e547891"
+    ]
+}
+```
 
 ## GET /service/author/{id}/posts
 Returns all posts of an author that a user is allowed to see, can require authentication.
@@ -91,6 +188,19 @@ Example response:
 ```
 
 ## GET /service/author/{local_id}/friends/{other_host_name}/author/{other_id}
+Allows for seeing whether or not two authors on potentially different hosts are friends.
+
+Example success query:
+```
+{
+    "query":"friends",
+    "friends": true,
+    "authors":[
+        "http://127.0.0.1:8000/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c",
+        "http://127.0.0.1:8000/author/90926f84-1672-4f0f-873e-f2f720ae28f2"
+    ]
+}
+```
 
 # Friend Requests
 ## POST /service/friendrequests/
@@ -117,6 +227,45 @@ Example Query
 
 # Posts
 ## GET /service/posts/ 
+Returns all local posts set to public visibility.
+    
+Does not require authentication.
+
+Example response:
+```
+{
+    "count": 1,
+    "posts": [
+        {
+            "title": "test",
+            "source": "http://127.0.0.1:8000/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
+            "origin": "http://127.0.0.1:8000/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
+            "description": "test",
+            "contentType": "text/markdown",
+            "content": "test",
+            "author": {
+                "id": "http://127.0.0.1:8000/service/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c/",
+                "host": "http://127.0.0.1:8000/service/",
+                "displayName": "bob bob",
+                "url": "http://127.0.0.1:8000/service/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c/",
+                "github": "https://github.com/tiegan"
+            },
+            "categories": [],
+            "comments": [],
+            "published": "2017-04-09T19:48:07.236149Z",
+            "id": "ab38123f-8290-4902-a5ce-0a4db70ce7c1",
+            "url": "http://127.0.0.1:8000/service/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
+            "visibility": "PUBLIC",
+            "visibleTo": [],
+            "unlisted": false
+        }
+    ],
+    "next": null,
+    "query": "posts",
+    "size": 100,
+    "previous": null
+}
+```
 
 ## GET /service/posts/{id}/
 Returns the local post with the specified ID, if any.
