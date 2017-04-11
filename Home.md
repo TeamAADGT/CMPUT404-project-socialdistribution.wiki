@@ -1,5 +1,7 @@
 # Welcome to the CMPUT404-project-socialdistribution wiki!
 
+## Website Documentation
+
 ### URLs for logged out users
 - **/posts/**
    - Shows all public posts
@@ -12,7 +14,7 @@
    - Shows signup/registration form
 - **/accounts/activation/**
    - Accessed when you register a new account
-   - Currently gives you the option to “Add Post” - it shouldn’t, this should be fixed.
+   - Always get redirected here until authenticated
 - **/login/**
    - Accessed by clicking “Login” button
    - Shows login form
@@ -20,7 +22,7 @@
    - Only directly accessible by URL 
    - Only shows GET /service/posts and GET/POST /service/posts/{id}/comments/
 
-### URLs for Logged in users
+### URLs for Logged in + Authenticated users
 - **/**
    - Currently accessed by clicking “My Stream" 
    - Shows the visible posts of people I follow
