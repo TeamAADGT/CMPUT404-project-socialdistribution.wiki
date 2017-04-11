@@ -1,6 +1,8 @@
 # Authors
 ## GET /service/author/posts/ 
-All the posts on the host are returned.
+Returns all local Posts not set to server-only visibility.
+
+For all public posts, see `GET /service/posts/`.
 
 Example response:
 ```
@@ -85,7 +87,10 @@ Example response:
 ```
 
 ## GET /service/author/{id}/
-API endpoint that allows for the retrieval and modification of Authors that exist.
+Returns details about a local Author specified by id.
+
+*Parameters*
+  * id: The ID of the local Author.
 
 Example successful response:
 ```
@@ -110,6 +115,9 @@ Example successful response:
 ## GET /service/author/{id}/friends/
 Returns a (possibly empty) list of Authors that are friends with the user specified by id.
 
+*Parameters*
+  * id: The ID of the Author (required)
+
 Example successful response:
 ```
 {
@@ -131,7 +139,11 @@ Example failed response:
 ## POST /service/author/{id}/friends/
 Returns a (possibly empty) list of Authors that are friends with the user specified by id. The list of authors returned is bounded by the supplied list of authors; only provided authors that are friends with the given author are returned in the response.
 
-Example successful response:
+Parameters
+  * id: The ID of the Author (required)
+  * data: The query
+
+Example input/success response:
 ```
 {
     "query":"friends",
@@ -145,6 +157,12 @@ Example successful response:
 
 ## GET /service/author/{id}/posts
 Returns all posts of an author that a user is allowed to see, can require authentication.
+
+*Parameters*
+  * id: The ID of the local Author. (required)
+  * page: The page # of the comments.
+  * size: The size of the list of returned comments.
+  * ordering: How to order the results
 
 Example response:
 ```
@@ -190,6 +208,11 @@ Example response:
 ## GET /service/author/{local_id}/friends/{other_host_name}/author/{other_id}
 Allows for seeing whether or not two authors on potentially different hosts are friends.
 
+*Parameters*
+  * local_id: The ID of the Author local to this server. (required)
+  * other_host_name: The host name of the server that's the home of the Author with id of other_id. (required)
+  * other_id: The ID of the other Author. May be local to this server, or another server. (required)
+
 Example success query:
 ```
 {
@@ -201,6 +224,8 @@ Example success query:
     ]
 }
 ```
+
+Note: "friends" will be set to false if the Authors are not friends
 
 # Friend Requests
 ## POST /service/friendrequests/
@@ -230,6 +255,11 @@ Example Query
 Returns all local posts set to public visibility.
     
 Does not require authentication.
+
+*Parameters* 
+  * page: The page # of the comments.
+  * size: The size of the list of returned comments.
+  * ordering: How to order the results
 
 Example response:
 ```
@@ -271,6 +301,9 @@ Example response:
 Returns the local post with the specified ID, if any.
 
 If the local post has an attached image, and the current remote node has permission to view images, the post containing that image is also returned. In other words, this endpoint will always return 0-2 posts.
+
+*Parameters*
+  * id: The ID of the Post. (required)
 
 Example Image Post Response:
 ```
@@ -344,6 +377,10 @@ Example Image Post Response:
 ## POST /service/posts/{id}/
 Checking whether the requesting author can see this FOAF post or not.
 
+*Parameters*
+  * id: The ID of the Post being requested. (required)
+  * data: The input posted by the user.
+
 Expects input in the following format:
 ```
 {
@@ -377,6 +414,12 @@ Expects input in the following format:
 ## GET /service/posts/{id}/comments/
 Returns all the comments on a given post
 
+*Parameters* 
+  * id: The id of the desired Post. (required)
+  * page: The page # of the comments.
+  * size: The size of the list of returned comments.
+  * ordering: How to order the results
+
 Example of a successful GET:
 ```
 {        
@@ -403,6 +446,10 @@ Example of a successful GET:
 
 ## POST /service/posts/{id}/comments/ 
 Will post a comment to the specified post if allowed to
+
+*Parameters*
+  * id: The id of the desired Post.
+  * query: The query of the comment to be posted.
 
 Example of a POST:
 ```
