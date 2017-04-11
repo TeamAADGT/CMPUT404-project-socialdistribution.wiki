@@ -1,5 +1,44 @@
 # Authors
 ## GET /service/author/posts/ 
+Returns all local posts set to public visibility.
+    
+Does not require authentication.
+
+Example response:
+```
+{
+    "count": 1,
+    "posts": [
+        {
+            "title": "test",
+            "source": "http://127.0.0.1:8000/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
+            "origin": "http://127.0.0.1:8000/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
+            "description": "test",
+            "contentType": "text/markdown",
+            "content": "test",
+            "author": {
+                "id": "http://127.0.0.1:8000/service/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c/",
+                "host": "http://127.0.0.1:8000/service/",
+                "displayName": "bob bob",
+                "url": "http://127.0.0.1:8000/service/author/447c20fd-6fe2-4ea5-a9f7-2edabe2cc92c/",
+                "github": "https://github.com/tiegan"
+            },
+            "categories": [],
+            "comments": [],
+            "published": "2017-04-09T19:48:07.236149Z",
+            "id": "ab38123f-8290-4902-a5ce-0a4db70ce7c1",
+            "url": "http://127.0.0.1:8000/service/posts/ab38123f-8290-4902-a5ce-0a4db70ce7c1/",
+            "visibility": "PUBLIC",
+            "visibleTo": [],
+            "unlisted": false
+        }
+    ],
+    "next": null,
+    "query": "posts",
+    "size": 100,
+    "previous": null
+}
+```
 
 ## GET /service/author/{id}/
 
