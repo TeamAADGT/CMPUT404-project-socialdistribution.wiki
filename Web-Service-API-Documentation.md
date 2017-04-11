@@ -1,4 +1,57 @@
 # Authors
+## GET /service/author/posts/ 
+
+## GET /service/author/{id}/
+
+## GET /service/author/{id}/friends/
+
+## POST /service/author/{id}/friends/
+
+## GET /service/author/{id}/posts
+Returns all posts of an author that a user is allowed to see, can require authentication.
+
+Example response:
+```
+{
+              "count": 1,
+              "posts": [
+                {
+                  "title": "Hi",
+                  "source": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
+                  "origin": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
+                  "description": "Hey",
+                  "contentType": "text/markdown",
+                  "content": "Hello Super Nintendo Chalmers!",
+                  "author": {
+                    "id": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
+                    "host": "http://127.0.0.1:8000/service/",
+                    "displayName": "Ralph Wiggum",
+                    "url": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
+                    "github": ""
+                  },
+                  "categories": [
+                    "Simpsons"
+                  ],
+                  "comments": [],
+                  "published": "2017-04-10T21:44:17.624809Z",
+                  "id": "78da24d0-413d-410b-a550-e559ff89c802",
+                  "url": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
+                  "visibility": "FOAF",
+                  "visibleTo": [],
+                  "unlisted": false,
+                  "next": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802/comments",
+                  "count": 0,
+                  "size": 50
+                }
+              ],
+    "next": null,
+    "query": "posts",
+    "size": 100,
+    "previous": null
+}
+```
+
+## GET /service/author/{local_id}/friends/{other_host_name}/author/{other_id}
 
 # Friend Requests
 ## POST /service/friendrequests/
@@ -26,9 +79,112 @@ Example Query
 # Posts
 ## GET /service/posts/ 
 
-## GET /service/posts/{id}/ 
+## GET /service/posts/{id}/
+Returns the local post with the specified ID, if any.
 
-## POST /service/posts/{id}/ 
+If the local post has an attached image, and the current remote node has permission to view images, the post containing that image is also returned. In other words, this endpoint will always return 0-2 posts.
+
+Example Image Post Response:
+```
+{
+  "count": 2,
+  "posts": [
+    {
+      "title": "Connor McDavid",
+      "source": "http://127.0.0.1:8000/service/posts/682449e4-0295-418a-864c-c1f64b2a0374",
+      "origin": "http://127.0.0.1:8000/service/posts/682449e4-0295-418a-864c-c1f64b2a0374",
+      "description": "MVP",
+      "contentType": "text/markdown",
+      "content": "He's the best.",
+      "author": {
+        "id": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
+        "host": "http://127.0.0.1:8000/service/",
+        "displayName": "Ralph Wiggum",
+        "url": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
+        "github": ""
+      },
+      "categories": [
+        "MVP"
+      ],
+      "comments": [],
+      "published": "2017-04-10T21:50:25.802530Z",
+      "id": "682449e4-0295-418a-864c-c1f64b2a0374",
+      "url": "http://127.0.0.1:8000/service/posts/682449e4-0295-418a-864c-c1f64b2a0374",
+      "visibility": "PUBLIC",
+      "visibleTo": [],
+      "unlisted": false,
+      "next": "http://127.0.0.1:8000/service/posts/682449e4-0295-418a-864c-c1f64b2a0374/comments",
+      "count": 0,
+      "size": 50
+    },
+    {
+      "title": "Upload",
+      "source": "http://127.0.0.1:8000/service/posts/682449e4-0295-418a-864c-c1f64b2a0374",
+      "origin": "http://127.0.0.1:8000/service/posts/682449e4-0295-418a-864c-c1f64b2a0374",
+      "description": "Upload",
+      "contentType": "image/png;base64",
+      "content": "(image bytes)"
+      "author": {
+        "id": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
+        "host": "http://127.0.0.1:8000/service/",
+        "displayName": "Ralph Wiggum",
+        "url": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
+        "github": ""
+      },
+      "categories": [
+        "MVP"
+      ],
+      "comments": [],
+      "published": "2017-04-10T21:50:25.830513Z",
+      "id": "4ce5f723-6ab8-4578-add1-1999b9057294",
+      "url": "http://127.0.0.1:8000/service/posts/4ce5f723-6ab8-4578-add1-1999b9057294",
+      "visibility": "PUBLIC",
+      "visibleTo": [],
+      "unlisted": false,
+      "next": "http://127.0.0.1:8000/service/posts/682449e4-0295-418a-864c-c1f64b2a0374/comments",
+      "count": 0,
+      "size": 50
+    }
+  ],
+  "next": null,
+  "query": "posts",
+  "size": 100,
+  "previous": null
+}
+```
+
+## POST /service/posts/{id}/
+Checking whether the requesting author can see this FOAF post or not.
+
+Expects input in the following format:
+```
+{
+    # The requested query. Must be set to "getPost". (required)
+    "query":"getPost", 
+    # The UUID of the requested Post. (required)
+    "postid":"{POST_ID}", 
+    # The URI of the requested Post. (required)
+    "url":"http://service/posts/{POST_ID}", 
+    # Information about the requesting Author. (required)
+    "author":{ 
+        # The URI of the requesting author. (required)
+        "id":"http://127.0.0.1:5454/service/author/de305d54-75b4-431b-adb2-eb6b9e546013", 
+        # The base service URL of the requesting Author's local node. (required)
+        "host":"http://127.0.0.1:5454/service/", 
+        # The display name of the requesting Author. (optional)
+        "displayName":"Jerry Johnson", 
+        # The URI of the requesting author. (required)
+        "url":"http://127.0.0.1:5454/service/author/de305d54-75b4-431b-adb2-eb6b9e546013", 
+        # The URI of the requesting Author's Github profile. (optional)
+        "github": "http://github.com/jjohnson" 
+    },
+    # The URIs of the requesting Author's friends. (required; may be empty)
+    "friends":[ 
+        "http://127.0.0.1:5454/author/7deee0684811f22b384ccb5991b2ca7e78abacde",
+        "http://127.0.0.1:5454/author/11c3783f15f7ade03430303573098f0d4d20797b",
+    ]
+}
+```
 
 ## GET /service/posts/{id}/comments/
 Returns all the comments on a given post
