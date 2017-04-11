@@ -44,9 +44,12 @@
 - **/posts/<post_id>/comments/**
    - No way to get here (just have to type the URL)
    - Shows all comments on particular post 
- - **/author/**
-   - Currently accessed by clicking “Find Authors” 
+- **/author/**
+   - Accessed by clicking “Find Local Authors” 
    - Shows all authors on the server. 
+- **/author/find-remote/**
+   - Accessed by clicking "Find Remote Authors"
+   - Allows user to input a remote author profile's URL to get them
 - **/author/<author_id>/** 
    - Accessed by clicking “Find Authors” then clicking that particular author
    - Shows selected author’s profile/bio
