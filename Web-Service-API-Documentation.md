@@ -13,41 +13,41 @@ Returns all posts of an author that a user is allowed to see, can require authen
 Example response:
 ```
 {
-              "count": 1,
-              "posts": [
-                {
-                  "title": "Hi",
-                  "source": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
-                  "origin": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
-                  "description": "Hey",
-                  "contentType": "text/markdown",
-                  "content": "Hello Super Nintendo Chalmers!",
-                  "author": {
-                    "id": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
-                    "host": "http://127.0.0.1:8000/service/",
-                    "displayName": "Ralph Wiggum",
-                    "url": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
-                    "github": ""
-                  },
-                  "categories": [
-                    "Simpsons"
-                  ],
-                  "comments": [],
-                  "published": "2017-04-10T21:44:17.624809Z",
-                  "id": "78da24d0-413d-410b-a550-e559ff89c802",
-                  "url": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
-                  "visibility": "FOAF",
-                  "visibleTo": [],
-                  "unlisted": false,
-                  "next": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802/comments",
-                  "count": 0,
-                  "size": 50
-                }
-              ],
-    "next": null,
-    "query": "posts",
-    "size": 100,
-    "previous": null
+  "count": 1,
+  "posts": [
+    {
+      "title": "Hi",
+      "source": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
+      "origin": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
+      "description": "Hey",
+      "contentType": "text/markdown",
+      "content": "Hello Super Nintendo Chalmers!",
+      "author": {
+        "id": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
+        "host": "http://127.0.0.1:8000/service/",
+        "displayName": "Ralph Wiggum",
+        "url": "http://127.0.0.1:8000/service/author/7fde403e-b245-4268-93e5-343d31d0aac7",
+        "github": ""
+      },
+      "categories": [
+        "Simpsons"
+      ],
+      "comments": [],
+      "published": "2017-04-10T21:44:17.624809Z",
+      "id": "78da24d0-413d-410b-a550-e559ff89c802",
+      "url": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802",
+      "visibility": "FOAF",
+      "visibleTo": [],
+      "unlisted": false,
+      "next": "http://127.0.0.1:8000/service/posts/78da24d0-413d-410b-a550-e559ff89c802/comments",
+      "count": 0,
+      "size": 50
+    }
+  ],
+  "next": null,
+  "query": "posts",
+  "size": 100,
+  "previous": null
 }
 ```
 
